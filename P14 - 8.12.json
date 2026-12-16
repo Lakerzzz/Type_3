@@ -34,7 +34,7 @@
       "part_number": "60-sVTLP",
       "alias": "TLP_1",
       "ui": {
-        "layout_file": "250116_K32A_P14.gdl",
+        "layout_file": "260308.gdl",
         "enable_click_sound": true,
         "press_feedback": "none",
         "thumb_change_report_interval": 0.1,
