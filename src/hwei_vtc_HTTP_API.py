@@ -22,7 +22,7 @@ class DeviceClass:
         self.counter = 0
         self.connectionFlag = True
         self.initializationChk = True
-        self.Debug = False
+        self.Debug = True
         self._NumberOfPhonebookSearch = 5
         self.IPAddress = ipAddress
         self.DefaultPort = port

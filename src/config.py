@@ -54,11 +54,11 @@ dctDefConfig = {}
 dctDefConfig['SystemName'] = 'К32А.08.12'
 
 dctDefConfig['Codec'] = {}
-dctDefConfig['Codec']['IPAddress'] = '192.168.1.1'
+dctDefConfig['Codec']['IPAddress'] = '192.168.1.7'
 dctDefConfig['Codec']['IPPort'] = 443
 dctDefConfig['Codec']['Username'] = 'api'
-dctDefConfig['Codec']['Password'] = '12345'
-dctDefConfig['Codec']['Model'] = 'TE50'
+dctDefConfig['Codec']['Password'] = 'Terminal()258'
+dctDefConfig['Codec']['Model'] = 'Box310'
 dctDefConfig['Codec']['GveId'] = 'CODEC'
 
 dctDefConfig['Matrix'] = {}
