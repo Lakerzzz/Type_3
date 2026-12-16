@@ -17,42 +17,30 @@
   },
   "devices": [
     {
-      "name": "IPCP Pro 355M: 192.168.1.5",
-      "part_number": "60-1612-01",
+      "name": "IPCP Pro 350 xi: 192.168.1.8",
+      "part_number": "60-1912-01",
       "alias": "ProcessorAlias",
       "network": {
         "interfaces": [
           {
-            "address": "192.168.1.5",
+            "address": "192.168.1.8",
             "type": "LAN"
-          },
-          {
-            "address": "192.168.250.250",
-            "type": "AVLAN"
           }
         ]
       }
     },
     {
-      "name": "TLP Pro 725T: 192.168.1.4",
-      "part_number": "60-1562-02",
+      "name": "Extron Control for Web",
+      "part_number": "60-sVTLP",
       "alias": "TLP_1",
-      "network": {
-        "host_network_type": "LAN",
-        "interfaces": [
-          {
-            "address": "192.168.1.4"
-          }
-        ]
-      },
       "ui": {
-        "layout_file": "260308.gdl",
+        "layout_file": "250116_K32A_P14.gdl",
         "enable_click_sound": true,
         "press_feedback": "none",
         "thumb_change_report_interval": 0.1,
         "thumb_to_fill_sync_time": 0.5
       },
-      "extron_control_web_id": "f09ddf0f-2370-4c0e-a3fa-01250629cd51"
+      "extron_control_web_id": "15bb2bd0-4b85-438a-a59e-2f71ea1f4fc5"
     }
   ]
 }
