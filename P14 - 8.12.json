@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "system": {
+    "name": "Project",
+    "code_folder_path": "src",
+    "code_entry_file": "main.py",
+    "layout_folder_path": "layout",
+    "rfile_folder_path": "rfile",
+    "irfile_folder_path": "ir",
+    "sound_folder_path": "sound",
+    "system_id": "8475",
+    "author": {
+      "name": "ILisovskiy"
+    },
+    "version": "0.0.298",
+    "primary_device_alias": "ProcessorAlias"
+  },
+  "devices": [
+    {
+      "name": "IPCP Pro 355M: 192.168.1.5",
+      "part_number": "60-1612-01",
+      "alias": "ProcessorAlias",
+      "network": {
+        "interfaces": [
+          {
+            "address": "192.168.1.5",
+            "type": "LAN"
+          },
+          {
+            "address": "192.168.250.250",
+            "type": "AVLAN"
+          }
+        ]
+      }
+    },
+    {
+      "name": "TLP Pro 725T: 192.168.1.4",
+      "part_number": "60-1562-02",
+      "alias": "TLP_1",
+      "network": {
+        "host_network_type": "LAN",
+        "interfaces": [
+          {
+            "address": "192.168.1.4"
+          }
+        ]
+      },
+      "ui": {
+        "layout_file": "260308.gdl",
+        "enable_click_sound": true,
+        "press_feedback": "none",
+        "thumb_change_report_interval": 0.1,
+        "thumb_to_fill_sync_time": 0.5
+      },
+      "extron_control_web_id": "f09ddf0f-2370-4c0e-a3fa-01250629cd51"
+    }
+  ]
+}
