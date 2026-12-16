@@ -17,8 +17,9 @@ def codecReconnect(timer, count):
     if 'codec' in gl.dctLogLevel and gl.dctLogLevel['codec'] not in ('off', '0'):
         gl.MessagingSystem.Send('portCodec try to reconnect {}'.format(count))
     gl.portCodec.SessionUpdate(None, None)
+    print('Try to reconnect codec')
 
-reconnectTimer = Timer(10, codecReconnect)
+reconnectTimer = Timer(50, codecReconnect)
 reconnectTimer.Stop()
 
 QUERY_DELAY = 2
@@ -184,13 +185,13 @@ gl.portCodec.SubscribeStatus('ConferenceStatus', None, Codec_Status)
 gl.portCodec.SubscribeStatus('ConferenceTypeStatus', None, ConferenceTypeStatus)
 gl.portCodec.SubscribeStatus('SpeakerVolume', None, SpeakerVolumeStatus)
 gl.portCodec.SubscribeStatus('MicMute', None, MicMuteStatus)
-gl.portCodec.SubscribeStatus('Response', None, ResponseStatus)
-gl.portCodec.SubscribeStatus('Error', None, ErrorStatus)
-gl.portCodec.SubscribeStatus('InitCombination', None, InitCombinationStatus)
-gl.portCodec.SubscribeStatus('Presentation', None, PresentationStatus)
-gl.portCodec.SubscribeStatus('RemotePresentation', None, RemotePresentationStatus)
-gl.portCodec.SubscribeStatus('SIPStatus', None, SipStatus)
-gl.portCodec.SubscribeStatus('SIPRegister', None, Codec_Status)
+#gl.portCodec.SubscribeStatus('Response', None, ResponseStatus)
+#gl.portCodec.SubscribeStatus('Error', None, ErrorStatus)
+#gl.portCodec.SubscribeStatus('InitCombination', None, InitCombinationStatus)
+#gl.portCodec.SubscribeStatus('Presentation', None, PresentationStatus)
+#gl.portCodec.SubscribeStatus('RemotePresentation', None, RemotePresentationStatus)
+#gl.portCodec.SubscribeStatus('SIPStatus', None, SipStatus)
+#gl.portCodec.SubscribeStatus('SIPRegister', None, Codec_Status)
 
 
 def Initialize():
