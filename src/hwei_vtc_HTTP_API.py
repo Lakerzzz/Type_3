@@ -96,6 +96,7 @@ class DeviceClass:
     def SessionUpdate(self, value, qualifier):
         res = self.__UpdateHelper('SessionUpdate', value, qualifier, url='action.cgi?ActionID=WEB_RequestSessionIDAPI')
         if res:
+            print(res)
             try:
                 if res["success"] == 1:
                     if self.Model == 'T40':
@@ -112,8 +113,8 @@ class DeviceClass:
         res = self.__UpdateHelper('TokenUpdate', value, qualifier,
             url='action.cgi?ActionID=WEB_RequestCertificateAPI',
             data={"user": self.deviceUsername, "password": self.devicePassword})
-        
         if res:
+            print(res)
             try:
                 if res["success"] == 1:
 #                    self.acCSRFToken = res["data"]["acCSRFToken"]
@@ -887,6 +888,11 @@ class DeviceClass:
 
         try:
             headers = response.headers
+            if self.Model == 'B310':
+                if headers.get('Set-Cookie'):
+                    print(headers)
+                    self.SessionId = headers.get('Set-Cookie').split("SessionID=")[1].split(";")[0]
+                    print(self.SessionId)
             body = response.read().decode()
             self.NewStatus('Response', {'Headers': headers, 'Body': body}, {'Command': sourceCmdName})
             return loads(body.replace('\\', '').replace('}"', '}').replace('"{', '{'))
@@ -906,9 +912,16 @@ class DeviceClass:
             url = '{}{}'.format(self.RootURL, url) #self.RootURL = 'http://<IP Address>:<Port>/'
             if data is not None:
                 data = dumps(data).encode()
-            headers = {'Content-Type': 'application/json'}
+                headers = {"Content-Type": "application/json", "Content-Length": str(len(data))}
+            else:
+                headers = {"Content-Type": "application/json"}
+
             if self.Model == 'T40':
                 headers['Sessionid'] = self.SessionId
+            if self.Model == 'B310':
+                headers['Cookie'] = 'SessionID=' + self.SessionId
+            if self.Debug:
+                print('{}\r\n{}\r\n{}\r\n{}'.format(command, url, data, headers))
             my_request = urllib.request.Request(url, data=data, headers=headers, method=method)
 
             try:
@@ -936,15 +949,22 @@ class DeviceClass:
             if not self.SessionCookie:
                 self.SessionUpdate(None, None)
 
-        if self.Model == 'B310' and not self.acCSRFToken:
+        if self.Model == 'B310' and not self.acCSRFToken and command not in ['SessionUpdate', 'TokenUpdate']:
             self.Discard('Not Authenticated')
         else:
             url = '{}{}'.format(self.RootURL, url)
             if data is not None:
                 data = dumps(data).encode()
-            headers = {'Content-Type': 'application/json'}
+                headers = {"Content-Type": "application/json", "Content-Length": str(len(data))}
+            else:
+                headers = {"Content-Type": "application/json"}
+
             if self.Model == 'T40' and command != 'SessionUpdate':
                 headers['Sessionid'] = self.SessionId
+            if self.Model == 'B310'and command != 'SessionUpdate':
+                headers['Cookie'] = 'SessionID=' + self.SessionId
+            if self.Debug:
+                print('{}\r\n{}\r\n{}\r\n{}'.format(command, url, data, headers))
             my_request = urllib.request.Request(url, data, headers=headers, method=method)
 
 #            if self.initializationChk:

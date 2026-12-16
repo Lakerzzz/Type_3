@@ -16,6 +16,7 @@ from persistent	import persistent
 from gve_interface_SR import gveClient
 
 import hwei_vtc_HTTP_API as Codec
+#import hwei_vtc_CloudLink_Box_310_610_v1_1_0_0qwe as Codec
 import lg_display_xxUL3E_v1_2_0_0 as Monitor
 import extr_Scaler_IN806_IN1808_Series_v1_1_6_0b as Matrix
 import extr_switcher_DTP_T_USW_Series_v1_0_5_0 as Switcher
@@ -51,7 +52,7 @@ for i in gl.LstTLP:
 #===============================================================================
 dctDefConfig = {}
 
-dctDefConfig['SystemName'] = 'К32А.08.12'
+dctDefConfig['SystemName'] = 'Type 3 C'
 
 dctDefConfig['Codec'] = {}
 dctDefConfig['Codec']['IPAddress'] = '192.168.1.7'
