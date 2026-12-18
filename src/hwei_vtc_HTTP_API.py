@@ -955,9 +955,9 @@ class DeviceClass:
             url = '{}{}'.format(self.RootURL, url)
             if data is not None:
                 data = dumps(data).encode()
-                headers = {"Content-Type": "application/json", "Content-Length": str(len(data))}
-            else:
-                headers = {"Content-Type": "application/json"}
+                #headers = {"Content-Type": "application/json", "Content-Length": "41"}
+            #else:
+            headers = {"Content-Type": "application/json"}
 
             if self.Model == 'T40' and command != 'SessionUpdate':
                 headers['Sessionid'] = self.SessionId
