@@ -16,8 +16,8 @@ from adminGUI import LstSldHuaweiPromptTone, LstLblHuaweiPromptTone
 def codecReconnect(timer, count):
     if 'codec' in gl.dctLogLevel and gl.dctLogLevel['codec'] not in ('off', '0'):
         gl.MessagingSystem.Send('portCodec try to reconnect {}'.format(count))
-    #gl.portCodec.SessionUpdate(None, None)
-    gl.portCodec.UpdateRequiredPolling(None, None)
+    gl.portCodec.SessionUpdate(None, None)
+    #gl.portCodec.UpdateRequiredPolling(None, None)
     print('Try to reconnect codec')
 
 reconnectTimer = Timer(10, codecReconnect)
@@ -181,18 +181,18 @@ def ErrorStatus(command, value, qualifier):
 
 gl.portCodec.SubscribeStatus('ConnectionStatus', None, ConnectionStatus)
 gl.portCodec.SubscribeStatus('CallStatus', None, Codec_Status)
-#gl.portCodec.SubscribeStatus('CallTypeStatus', None, Codec_Status)
-#gl.portCodec.SubscribeStatus('ConferenceStatus', None, Codec_Status)
-#gl.portCodec.SubscribeStatus('ConferenceTypeStatus', None, ConferenceTypeStatus)
-#gl.portCodec.SubscribeStatus('SpeakerVolume', None, SpeakerVolumeStatus)
-#gl.portCodec.SubscribeStatus('MicMute', None, MicMuteStatus)
-#gl.portCodec.SubscribeStatus('Response', None, ResponseStatus)
-#gl.portCodec.SubscribeStatus('Error', None, ErrorStatus)
-#gl.portCodec.SubscribeStatus('InitCombination', None, InitCombinationStatus)
-#gl.portCodec.SubscribeStatus('Presentation', None, PresentationStatus)
-#gl.portCodec.SubscribeStatus('RemotePresentation', None, RemotePresentationStatus)
-#gl.portCodec.SubscribeStatus('SIPStatus', None, SipStatus)
-#gl.portCodec.SubscribeStatus('SIPRegister', None, Codec_Status)
+gl.portCodec.SubscribeStatus('CallTypeStatus', None, Codec_Status)
+gl.portCodec.SubscribeStatus('ConferenceStatus', None, Codec_Status)
+gl.portCodec.SubscribeStatus('ConferenceTypeStatus', None, ConferenceTypeStatus)
+gl.portCodec.SubscribeStatus('SpeakerVolume', None, SpeakerVolumeStatus)
+gl.portCodec.SubscribeStatus('MicMute', None, MicMuteStatus)
+gl.portCodec.SubscribeStatus('Response', None, ResponseStatus)
+gl.portCodec.SubscribeStatus('Error', None, ErrorStatus)
+gl.portCodec.SubscribeStatus('InitCombination', None, InitCombinationStatus)
+gl.portCodec.SubscribeStatus('Presentation', None, PresentationStatus)
+gl.portCodec.SubscribeStatus('RemotePresentation', None, RemotePresentationStatus)
+gl.portCodec.SubscribeStatus('SIPStatus', None, SipStatus)
+gl.portCodec.SubscribeStatus('SIPRegister', None, Codec_Status)
 
 
 def Initialize():

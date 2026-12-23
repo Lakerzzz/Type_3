@@ -55,8 +55,8 @@ dctDefConfig = {}
 dctDefConfig['SystemName'] = 'Type 3 C'
 
 dctDefConfig['Codec'] = {}
-dctDefConfig['Codec']['IPAddress'] = '192.168.1.7'
-dctDefConfig['Codec']['IPPort'] = 443
+dctDefConfig['Codec']['IPAddress'] = '192.168.1.8'
+dctDefConfig['Codec']['IPPort'] = 1880
 dctDefConfig['Codec']['Username'] = 'api'
 dctDefConfig['Codec']['Password'] = 'Terminal()258'
 dctDefConfig['Codec']['Model'] = 'Box310'
